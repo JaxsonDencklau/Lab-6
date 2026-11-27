@@ -23,44 +23,33 @@ bool bad = false;
 string binary = "";
 
 
+
+void binarydecimal();
+
+void reset();
+
 int main()
 {
     ifstream inputfile;
     inputfile.open("C:/Users/Jdenc/source/repos/Lab 6/BinaryIn.dat");
 
-    // Checking whether the file opened successfully.
     if (!inputfile)
     {
         cout << "Cannot open file" << endl;
         return 1;
     }
+
 	cout << left << setw(30) << "Binary" << setw(10) << "Decimal" << endl;
+
     //reads one character from the file and stores it in ch
     while (inputfile.get(ch))
     {
         //Checks whether the character currently being read is a newline
         if (ch == '\n')
         {
-            //Checks whether the program actually started reading a number
-            if (started)
-            {
+            binarydecimal();
 
-                if (bad)
-                {
-                    cout << "Bad digit on input" << endl;
-                }
-                else
-                {
-					// Displays the binary number and its decimal equivalent in a presentable way
-                    cout << left << setw(30) << binary << decimal << endl;
-                }
-            }
-
-            // Reset variables for the next number
-            decimal = 0;
-            binary = "";
-            started = false;
-            bad = false;
+            reset();
         }
         //means the program has not started reading a number yet
         //checks whether the current character is a space
@@ -94,6 +83,24 @@ int main()
         }
     }
 	// After the loop, check if a number was being read when the file ended
+   binarydecimal();
+
+    inputfile.close();
+
+    return 0;
+}
+
+void reset()
+{
+    // Reset variables for the next number
+    decimal = 0;
+    binary = "";
+    started = false;
+    bad = false;
+}
+
+void binarydecimal()
+{
     if (started)
     {
         if (bad)
@@ -102,11 +109,7 @@ int main()
         }
         else
         {
-            cout << left << setw(30) << binary << decimal << endl;
+            cout << setw(30) << binary << decimal << endl;
         }
     }
-
-    inputfile.close();
-
-    return 0;
 }
